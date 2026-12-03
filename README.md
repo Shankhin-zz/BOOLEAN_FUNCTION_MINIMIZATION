@@ -63,10 +63,63 @@ endmodule
 
 
 **RTL realization**
+```
+### Gate-Level Logic Summary
+* **For $F_1$:** Implemented using 5 multi-input AND gates (for the minterm product terms `A'B'C'D'`, `AC'D'`, `B'CD'`, `A'BCD`, and `BC'D`), 4 NOT gates (inverters for `A`, `B`, `C`, `D`), and 1 five-input OR gate combining the outputs.
+* **For $F_2$:** Implemented using 5 three-input AND gates (for the product terms `xy'z`, `x'y'z`, `w'xy`, `wx'y`, and `wxy`), 4 NOT gates (inverters for `w`, `x`, `y`, `z`), and 1 five-input OR gate combining the outputs.
+
+*(Paste Quartus RTL Viewer screenshot here)*
+```
+
 
 **Output:**
+```
+
+### Truth Table for F1 ($A'B'C'D' + AC'D' + B'CD' + A'BCD + BC'D$)
+
+| A | B | C | D | F1 |
+|---|---|---|---|----|
+| 0 | 0 | 0 | 0 | 1  |
+| 0 | 0 | 0 | 1 | 0  |
+| 0 | 0 | 1 | 0 | 1  |
+| 0 | 0 | 1 | 1 | 0  |
+| 0 | 1 | 0 | 0 | 0  |
+| 0 | 1 | 0 | 1 | 1  |
+| 0 | 1 | 1 | 0 | 0  |
+| 0 | 1 | 1 | 1 | 1  |
+| 1 | 0 | 0 | 0 | 1  |
+| 1 | 0 | 0 | 1 | 0  |
+| 1 | 0 | 1 | 0 | 1  |
+| 1 | 0 | 1 | 1 | 0  |
+| 1 | 1 | 0 | 0 | 1  |
+| 1 | 1 | 0 | 1 | 1  |
+| 1 | 1 | 1 | 0 | 0  |
+| 1 | 1 | 1 | 1 | 0  |
+
+### Truth Table for F2 ($xy'z + x'y'z + w'xy + wx'y + wxy$)
+
+| w | x | y | z | F2 |
+|---|---|---|---|----|
+| 0 | 0 | 0 | 0 | 0  |
+| 0 | 0 | 0 | 1 | 1  |
+| 0 | 0 | 1 | 0 | 0  |
+| 0 | 0 | 1 | 1 | 1  |
+| 0 | 1 | 0 | 0 | 0  |
+| 0 | 1 | 0 | 1 | 1  |
+| 0 | 1 | 1 | 0 | 1  |
+| 0 | 1 | 1 | 1 | 1  |
+| 1 | 0 | 0 | 0 | 0  |
+| 1 | 0 | 0 | 1 | 1  |
+| 1 | 0 | 1 | 0 | 1  |
+| 1 | 0 | 1 | 1 | 1  |
+| 1 | 1 | 0 | 0 | 0  |
+| 1 | 1 | 0 | 1 | 1  |
+| 1 | 1 | 1 | 0 | 1  |
+| 1 | 1 | 1 | 1 | 1  |
+```
 
 **RTL**
+
 
 **Timing Diagram**
 
